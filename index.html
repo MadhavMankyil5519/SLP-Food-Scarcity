@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Insecurity in Arizona</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #808080;
+            min-height: 100vh;
+        }
+
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        nav button {
+            background: none;
+            border: none;
+            color: #667eea;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            transition: all 0.3s ease;
+            border-radius: 5px;
+        }
+
+        nav button:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        nav button.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            min-height: 600px;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        h2 {
+            color: #764ba2;
+            font-size: 1.8rem;
+            margin: 2rem 0 1rem;
+        }
+
+        h3 {
+            color: #667eea;
+            font-size: 1.3rem;
+            margin: 1.5rem 0 0.8rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        .section {
+            margin: 2rem 0;
+            padding: 2rem;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .section img {
+            width: 100%;
+            max-width: 600px;
+            height: auto;
+            border-radius: 10px;
+            margin: 1rem auto;
+            display: block;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            margin-top: 1rem;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .letter {
+            background: white;
+            padding: 2rem;
+            border-left: 4px solid #667eea;
+            margin: 2rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            font-style: italic;
+        }
+
+        .citation {
+            margin: 0.5rem 0;
+            padding-left: 2rem;
+            text-indent: -2rem;
+        }
+
+        a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        a:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+
+        .issue-policy {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 8px;
+            border-left: 4px solid #764ba2;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .container {
+                margin: 1rem;
+                padding: 1rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><button onclick="showTab('home')" class="tab-btn active">Home</button></li>
+            <li><button onclick="showTab('programs')" class="tab-btn">Programs</button></li>
+            <li><button onclick="showTab('issues')" class="tab-btn">Issues and Policy</button></li>
+            <li><button onclick="showTab('action')" class="tab-btn">Action Plan</button></li>
+            <li><button onclick="showTab('academic')" class="tab-btn">Academic Integration</button></li>
+            <li><button onclick="showTab('reflection')" class="tab-btn">Reflection</button></li>
+            <li><button onclick="showTab('works')" class="tab-btn">Works Cited</button></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <!-- HOME TAB -->
+        <div id="home" class="tab-content active">
+            <h1>Food Insecurity</h1>
+            
+            <div class="section">
+                <h2>What Are Food Insecurity Programs?</h2>
+                <img src="https://images.unsplash.com/photo-1593113646773-028c64a8f1b8?w=800" alt="Food bank volunteers organizing donations">
+                <p>Food insecurity programs are community based programs whose main purpose is to provide food to less fortunate families. These programs give support to families who may not be able to sustain themselves alone.</p>
+                <button class="btn" onclick="showTab('programs')">Learn More About Programs</button>
+            </div>
+
+            <div class="section">
+                <h2>Issues and Policy</h2>
+                <img src="https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=800" alt="Empty shelves representing food scarcity">
+                <p>There are many issues pertaining to food insecurity and policies put into place in an attempt to combat them.</p>
+                <button class="btn" onclick="showTab('issues')">Explore Issues and Policy</button>
+            </div>
+
+            <div class="section">
+                <h2>Action Plan</h2>
+                <img src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=800" alt="Community volunteers working together">
+                <p>Ways to create change in your community</p>
+                <button class="btn" onclick="showTab('action')">View Action Plan</button>
+            </div>
+        </div>
+
+        <!-- PROGRAMS TAB -->
+        <div id="programs" class="tab-content">
+            <h1>Programs</h1>
+            <p>Food insecurity has been a massive problem throughout the entire history of the United States. Famine, inflation, and the declining job market are all contributors to this issue. Communities have come together in an effort to combat this issue. Through the creation of food banks and volunteering organizations, you can help your community in providing for people in less fortunate situations.</p>
+            
+            <p>There are a plethora of ways you can help your community in fighting against this massive problem. You can donate food that's just lying around in your pantry to food banks in your area, or you can go volunteer at one of these food banks and help to package and distribute these foods to the families in need.</p>
+            
+            <p>You can see volunteering opportunities in your area at <a href="https://www.findhelp.org/" target="_blank">https://www.findhelp.org/</a> and Arizona food banks near you at <a href="https://azfoodbanks.org/" target="_blank">https://azfoodbanks.org/</a>.</p>
+        </div>
+
+        <!-- ISSUES AND POLICY TAB -->
+        <div id="issues" class="tab-content">
+            <h1>Issues and Policy</h1>
+            
+            <div class="issue-policy">
+                <h3>Problem: Food Insecurity</h3>
+                <p>The Arizona Food Bank Network reports that over one million Arizonans are food insecure. The most vulnerable demographics are those of children. With inflation, cost of living increases, and not much of a universal pay increase across the board, this means families have an increasingly difficult time keeping healthy meals on the table. With an increasing population and increased pricing on everything but salaries/wages, people have turned to food banks to alleviate their shortfalls.</p>
+                <h3>Policy: SNAP</h3>
+                <p>Arizona is part of a supplemental nutrition assistance program through federal funding as well. Supplemental Nutrition Assistance Program (SNAP) provides families and individuals with income-based benefits that allow them to allocate a portion of their income to required food purchases. However, families who work above the threshold to qualify, meaning they're actively working and can provide for themselves and do not receive assistance because they're expected to be able to afford food, now find themselves in a position where they cannot afford groceries.</p>
+            </div>
+
+            <div class="issue-policy">
+                <h3>Problem: Food Deserts in Rural Arizona</h3>
+                <p>Many regions in rural Arizona boast food deserts and zero access to affordable, nutritious options. Thus, anyone who wants to consume fresh veggies has to travel, and it's hard to, and it's not merely the time out of the day to go and the gas that has to be put into the car, but essentially, it's a debiting option for how much one can even get to pay for fresh groceries in the first place.</p>
+                <h3>Policy: Mobile Food Pantries</h3>
+                <p>St. Mary's Food Bank travels with a mobile food pantry to access remote, underserved regions. However, these are few and far between and need state subsidization to cover more areas to provide more access.</p>
+            </div>
+
+            <div class="issue-policy">
+                <h3>Problem: Child Hunger/Meals at School</h3>
+                <p>For thousands upon thousands of children across Arizona, school breakfast and lunch are the only meals they eat a day. Children run into the threat of hunger and malnourishment during the summer or out of school time.</p>
+                <h3>Policy: National School Lunch Program/Summer Food Service Program</h3>
+                <p>Arizona schools participate in a federally subsidized program that champions free or reduced-price meals throughout the day. For summer, the Summer Food Service Program provides varying levels of service but few know about it due to decreased levels of participation awareness.</p>
+            </div>
+
+            <div class="issue-policy">
+                <h3>Issue: Pandemic Benefit Expiration</h3>
+                <p>Emergency food assistance programs implemented during the COVID-19 pandemic have ended, leaving many families who relied on this support struggling. Food banks report increased demand at the same time federal support has decreased.</p>
+                <h3>Policy Response: Need for State-Level Support</h3>
+                <p>Advocacy groups are calling for Arizona to establish state-funded emergency food assistance programs to fill the gap left by expired federal benefits. Currently, there are no comprehensive state replacement programs in place.</p>
+            </div>
+        </div>
+
+        <!-- ACTION PLAN TAB -->
+        <div id="action" class="tab-content">
+            <h1>Action Plan</h1>
+            <p>In addition to my volunteering efforts at the Andre House Food Bank and the Vineyard Food and Clothing Bank, I also reached out to Arizona representative David Livingston in an attempt to bring the issue of food insecurity to the spotlight. Here is the letter I sent to him:</p>
+            
+            <div class="letter">
+                <p>Dear Mr. Livingston,</p>
+                
+                <p>I am writing to you today in order to bring the issue of food insecurity to your attention, which increasingly affects communities across Arizona.</p>
+                
+                <p>I have volunteered with many programs and organizations to get food on the table from families. I've seen firsthand how many families struggle to put healthy meals on the table for themselves and their kids every day.</p>
+                
+                <p>According to new statistics, there are over one million Arizonan's dealing with the issue of food insecurity, and the most vulnerable population are children. While volunteering at food banks, I noticed that a growing number of people were looking for emergency resources. A lot of these families had both parents in the labor force, as they make too much money to qualify for SNAP but not enough to support a full grocery bill due to the inflated cost of food. In addition, many families are also without assistance that they received during the pandemic since those benefits have recently ended, with no replacement for one time reliable help.</p>
+                
+                <p>Food banks and community pantries in every part of our state are at full capacity with little room to expand. For our rural Arizonans, food deserts complicate the process as they must drive dozens of miles just to find reasonably priced healthy foods for their children. These organizations need additional funding and resources to help the current populations in need and communities they hope to reach that are still underserved.</p>
+                
+                <p>Therefore, I urge you to take food insecurity legislation into consideration for Arizona. From expanding SNAP, to additional funding for food banks, mobile food pantry programs in rural communities or even a look into universal free school meals, intervention is necessary. Less food insecurity means better health outcomes and educational performance for Arizona children.</p>
+                
+                <p>Thank you for your service to our state. I look forward to seeing what you choose to do for Arizona's food insecure populations.</p>
+                
+                <p>Madhav Mankyil<br>
+                High School Senior<br>
+                Mountain Ridge High School</p>
+            </div>
+            
+            <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=800" alt="Letter writing advocacy" style="max-width: 600px; margin: 2rem auto; display: block;">
+        </div>
+
+        <!-- ACADEMIC INTEGRATION TAB -->
+        <div id="academic" class="tab-content">
+            <h1>Academic Integration</h1>
+            <p>Food insecurity is a problem far too many Americans face, bringing up debates about the role of the government in people's lives. This isn't a new problem, however, as the subject of food insecurity dates well back to the Great Depression. Poverty was such a huge issue during this time period that "children begged at the doors of more well-off neighbors, hoping for stale bread, table scraps, or raw potato peelings" (Corbett, 2014, para. 5). Times were so rough that families had to send out their children to find food for their families to eat. This level of poverty was unprecedented for the time, bringing the issue of food insecurity into the spotlight.</p>
+            
+            <p>Programs launched by the executive branch, such as SNAP (Supplemental Nutrition Assistance Program), would try and help deal with this problem. The powers of the executive branch are highlighted in unit 2 chapter 5 of the Amsco text book. One of the powers of the president is to oversee the departments and appoint cabinet members to them. One of the departments that the president oversees is USDA, which oversees and creates programs such as SNAP, WIC (Special Supplemental Nutrition Program for Women, Infants, and Children), and the Emergency Food Assistance Program. It is the president's job to direct the focus of the USDA and manage their spending, although the president themself is unable to set the budget of the department.</p>
+            
+            <p>In more modern times, the idea of programs meant to deal with food scarcity have been split across party lines. Liberals support more social safety net programs while conservatives want to cut social safety net programs. The idea of the social safety net is talked about in unit 4 chapter 15 of the Amsco text book. The community helps to combat the issue of food scarcity too through things like local food banks run on donations. The federal aid acts enacted by the government help supply private food banks. Liberals believe that the government should assist the people in critical times. This is the opposite of what conservatives believe, as they believe that government spending should decrease. Recently, SNAP programs have been shut down in order to save on government spending. This has resulted in more stress being placed on food banks that run mainly on donations from the community, since private food banks are no longer getting funding from the government.</p>
+            
+            <p>The subject of interest groups are expressed in unit 5 chapter 17. One of the interest groups with the least representation are the impoverished. The impoverished don't have the money or the influence to impact policies set about by the government. The impoverished are the interest group which struggles the most with getting recognition and require government programs to survive. The lack of representation for the impoverished is unacceptable, as they are one of the groups who rely on the government the most.</p>
+            
+            <p>Phoenix has a huge food scarcity problem, as the homeless population is far greater than most other cities in the United States. Since Arizona is a conservative leaning state, there are no current plans for new food assistance programs. The government is turning a blind eye to the people without reliable access to the food they need to survive, so it is up to the community and the people to help provide the food these people need to get by.</p>
+        </div>
+
+        <!-- REFLECTION TAB -->
+        <div id="reflection" class="tab-content">
+            <h1>Reflection</h1>
+            
+            <h3>What are some of the pressing needs/issues in the community? How does this project address those needs?</h3>
+            <p>Food insecurity is a massive problem in Arizona. With unemployment surging and the job market stagnant, people don't have the funds to support their families and themselves. This problem is worsened even more by the fact that most of the people who don't have the funds to support their families have families with a massive amount of people. In my time volunteering at the Vineyard Food and Clothing Bank, I helped package food for a family of 14. Even if the parents had a stable income and good jobs, trying to feed and provide for these amounts of people is near impossible. This project addressed the needs of these families by providing food and other necessities to the families in need while also spreading this issue to the greater population who don't know the struggles these families are going through. It also gave me a push to reach out to a local representative and inform them of the situation these families are in and potential solutions to help combat the issue of food insecurity.</p>
+            
+            <h3>What information can you share with your peers or the community?</h3>
+            <p>The issues that these families are going through are nothing like the problems we face in our everyday lives. We have parents with stable jobs, access to all the food we could possibly need, and a good education. The kids in these families have none of these things. They have to ration out their food among upwards of 6 other kids, they lack basic necessities that we don't even think about, and they sometimes can't even afford to get an education. The parents are trying their hardest to sustain their families, but things like the job market being horrendous and disabilities stop them from being able to provide for their families. There are people out there whose dream lives are the lives that we are living right now, so we shouldn't take that for granted.</p>
+            
+            <h3>How can you continue your involvement with this group or social issue?</h3>
+            <p>I am a part of a volunteering group called Phoenix Jewel Of The East Lions Club (PJOE), which is a non profit organization founded to provide support to people in less fortunate situations. In the volunteering group, we help package food for families in need, organize activities for underprivileged children, and conduct food drives to help raise money for the families in need. I have been a part of this organization for over 4 years now, and I will continue to provide support for less fortunate families.</p>
+            
+            <h3>How can you educate others or raise awareness about this group or social issue?</h3>
+            <p>The easiest way to educate others about the issue of food insecurity is to show them directly just how bad it is. Food shelters are swarming with people trying to provide food to their families, however the shelters only have a limited amount of food. They are only able to provide for the first handful of people who show up each day. If people are unwilling to see how bad the problem is, you can show them a video of the inside of a food shelter or the streets of downtown Phoenix. By spreading awareness of the problem at hand, the community can come together to help combat these issues, such as donating food that is about to expire and go to waste.</p>
+            
+            <h3>What kinds of activities are currently taking place in the community related to this project?</h3>
+            <p>Food banks were established in order to help combat the issue of food insecurity. Most churches have a food bank connected to them, offering up food donated by the community to people in need. There are also volunteering organizations whose goal is to provide support for underprivileged children and families. Through religious efforts and the support of the overall community, establishments were created to combat this problem. These solutions, however, are not perfect. Food banks have a finite amount of food that they can give away, while the people in volunteering groups don't have the resources or power to enact a large, positive change in the community. The only way to create a permanent solution to this problem is through the collaboration of government officials. Local representatives can help garner the attention of people with the power to create actual long term change to help eradicate the issue of food insecurity amongst the underprivileged and families in need.</p>
+        </div>
+
+        <!-- WORKS CITED TAB -->
+        <div id="works" class="tab-content">
+            <h1>Works Cited</h1>
+            
+            <div class="citation">
+                Rabbitt, Matthew P., Madeline Reed-Jones, and Laura J. Hales. "Household Food Security in the United States in 2023." Usda.gov. https://www.ers.usda.gov/publications/pub-details?pubid=109895 (October 27, 2025).
+            </div>
+            
+            <div class="citation">
+                "The State of Food Security and Nutrition in the World 2024." 2024. doi:10.4060/cd1254en.
+            </div>
+            
+            <div class="citation">
+                "Map the Meal Gap 2024." Feedingamerica.org. https://www.feedingamerica.org/about-us/press-room/Map-the-Meal-Gap-2024 (October 27, 2025).
+            </div>
+            
+            <div class="citation">
+                Cbpp.org. https://www.cbpp.org/blog/food-insecurity-rises-for-the-second-year-in-a-row (October 27, 2025).
+            </div>
+            
+            <div class="citation">
+                "USDA Food Security Report Highlights Startling Hunger Crisis in America - Food Research & Action Center." 2024. Food Research & Action Center. https://frac.org/news/usdafoodsecurityreportsept2024 (October 27, 2025).
+            </div>
+            
+            <div class="citation">
+                "US History II (OS Collection)." The Depths of the Great Depression | US History II (OS Collection). https://courses.lumenlearning.com/suny-ushistory2os2xmaster/chapter/the-depths-of-the-great-depression/ (November 15, 2025).
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showTab(tabName) {
+            const tabs = document.querySelectorAll('.tab-content');
+            const buttons = document.querySelectorAll('.tab-btn');
+            
+            tabs.forEach(tab => tab.classList.remove('active'));
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
